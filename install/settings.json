@@ -44,7 +44,7 @@
       "default": ""
     }
   },
-    {
+  {
     "group": {
       "name": "plugin:pandoc_plugin"
     },
@@ -72,5 +72,6 @@
     },
     "value": {
       "default": 70
+    }
   }
 ]
