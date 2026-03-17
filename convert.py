@@ -3,7 +3,6 @@ import os
 import subprocess
 import tempfile
 
-from PIL import Image
 from bs4 import BeautifulSoup
 
 from core.files import IMAGE_MIMETYPES
@@ -21,18 +20,14 @@ MEMORY_LIMIT_ARG = ['+RTS', '-M{}M'.format(plugin_settings.MEMORY_LIMIT_MB), '-R
 EXTRACT_MEDIA = "--extract-media"
 PANDOC_CMD = ['pandoc']
 
-def get_img_size(style, img_path, default_dpi):
+def get_img_size(style, default_dpi):
     styles = dict(s.split(":") for s in style.split(";"))
     w = styles.get("width", False)
     h = styles.get("height", False)
     if w and h:
         w = float(w.strip("in"))
         h = float(h.strip("in"))
-        with Image.open(img_path) as i:
-            dpi = i.info.get('dpi', default_dpi)
-            x_dpi = dpi[0]
-            y_dpi = dpi[1]
-        return (int(w * x_dpi), int(h * y_dpi))
+        return (int(w * default_dpi[0]), int(h * default_dpi[1]))
     return False
 
 def generate_html_from_doc(doc_path, extract_images=False, resize_images=False, default_dpi=(70, 70)):
@@ -75,8 +70,8 @@ def generate_html_from_doc(doc_path, extract_images=False, resize_images=False, 
         # Replace pandoc path to image with filename
         img["src"] = os.path.basename(img["src"])
 
-        if resize_images:
-            size = get_img_size(img["style"], tmp_img_path, default_dpi)
+        if resize_images and img.has_attr("style"):
+            size = get_img_size(img["style"], default_dpi)
             if size:
                 resize_and_crop(tmp_img_path, size=size)
 
