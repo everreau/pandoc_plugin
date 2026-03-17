@@ -73,12 +73,12 @@ def convert_file(request, article_id=None, file_id=None):
         plugin, 'pandoc_resize_images', request.journal, create=True,
         pretty='Pandoc resize images', types='boolean').processed_value
     default_dpi = (
-        setting_handler.get_plugin_setting(
+        int(setting_handler.get_plugin_setting(
             plugin, 'pandoc_default_dpi_x', request.journal, create=True,
-            pretty='Pandoc Default DPI X', types='int').processed_value,
-        setting_handler.get_plugin_setting(
+            pretty='Pandoc Default DPI X', types='int').processed_value),
+        int(setting_handler.get_plugin_setting(
             plugin, 'pandoc_default_dpi_y', request.journal, create=True,
-            pretty='Pandoc Default DPI Y', types='int').processed_value
+            pretty='Pandoc Default DPI Y', types='int').processed_value)
     )
 
     try:
